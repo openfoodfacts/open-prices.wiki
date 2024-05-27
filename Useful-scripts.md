@@ -1,6 +1,26 @@
+## Download and import a JSONL export
+
+```
+from openfoodfacts import Flavor
+from app.db import session
+from app.tasks import import_product_db
+
+db = session()
+import_product_db(db=db, flavor=Flavor.opf)
+```
+
+## Check if a code is inside a JSONL export
+
+The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
+
+```
+gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl.gz
+grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
+```
+
 ## Update locations
 
-For instance if you add a new field, and want to update all existing locations. Example: following [this PR](https://github.com/openfoodfacts/open-prices/pull/296)
+For instance if you add a new field, and want to update all the existing locations. Example: following [this PR](https://github.com/openfoodfacts/open-prices/pull/296)
 
 ```
 import time
