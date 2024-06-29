@@ -18,7 +18,24 @@ gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.j
 grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
 ```
 
-## Update locations
+## Locations
+
+
+### Fix a location
+
+Useful to update a location if the user did a mistake (goal: replace this with allowing a user to edit it)
+- first get the ids of the old & the new locations
+
+```
+// example : old location is 593, new location is 46
+update prices set location_id = 46, location_osm_id = 5406986218 where owner = 'user' and location_id = 593 and date = '2024-06-27';
+update proofs set location_id = 46, location_osm_id = 5406986218 where owner = 'user' and location_id = 593 and date = '2024-06-27';
+// also update the location price_count
+update locations set price_count = ? where id = 593;
+update locations set price_count = ? where id = 46;
+```
+
+### Update all locations
 
 For instance if you add a new field, and want to update all the existing locations. Example: following [this PR](https://github.com/openfoodfacts/open-prices/pull/296)
 
