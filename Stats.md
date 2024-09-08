@@ -9,6 +9,7 @@
 ## Top location OSM types
 
 ```
+// top 30, stats from 08/09/2024 (961 locations)
 'shop:supermarket': 614,
 'shop:convenience': 76,
 'boundary:administrative': 25,
