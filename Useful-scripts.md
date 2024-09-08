@@ -18,6 +18,37 @@ gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.j
 grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
 ```
 
+## Counts
+
+### Price count
+
+```
+Price.objects.filter(owner=username).count()
+```
+
+### Location count
+
+```
+Price.objects.filter(owner=username).values_list("location_id", flat=True).distinct().count()
+```
+
+### Product count
+
+```
+// product in OFF DB
+Price.objects.filter(owner=u).values_list("product_id", flat=True).distinct().count()
+// product code (product in OFF DB + product not found)
+Price.objects.filter(owner=u).values_list("product_code", flat=True).distinct().count()
+// product category_tag
+Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().count()
+```
+
+### Proof count
+
+```
+Proof.objects.filter(owner=username).count()
+```
+
 ## Locations
 
 
@@ -40,6 +71,12 @@ update locations set price_count = ? where id = 46;
 For instance if you add a new field, and want to update all the existing locations. Example: following [this PR](https://github.com/openfoodfacts/open-prices/pull/296)
 
 ```
+// Django
+from open_prices.locations.models import Location
+
+
+
+// FastAPI
 import time
 from app.crud import get_locations, update_location
 from app.db import session
