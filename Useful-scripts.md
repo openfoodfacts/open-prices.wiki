@@ -1,6 +1,7 @@
 ## Download and import a JSONL export
 
 ```
+// FastAPI
 from openfoodfacts import Flavor
 from app.db import session
 from app.tasks import import_product_db
