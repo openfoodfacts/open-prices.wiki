@@ -9,7 +9,18 @@
 ## Top location OSM types
 
 ```
+from collections import Counter
+from django.db.models import F, Value, CharField
+from django.db.models.functions import Concat
+
+l = Location.objects.annotate(osm_tag=Concat(F("osm_tag_key"), Value(":"), F("osm_tag_value"), output_field=CharField())).values_list("osm_tag", flat=True)
+
+Counter(l)
+```
+
+```
 // top 30, stats from 08/09/2024 (961 locations)
+
 'shop:supermarket': 614,
 'shop:convenience': 76,
 'boundary:administrative': 25,
