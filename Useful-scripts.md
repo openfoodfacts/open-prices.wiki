@@ -59,6 +59,21 @@ Useful to update a location if the user did a mistake (goal: replace this with a
 - first get the ids of the old & the new locations
 
 ```
+// Django
+new_location, created = Location.objects.get_or_create(osm_id=<location_osm_id>, osm_type=<location_osm_type>)
+proof = Proof.objects.get(id=<proof_id>)
+old_location = proof.location
+proof.location = new_location
+proof.save()
+for price in proof.objects.all():
+    price.location = new_location
+    price.save()
+old_location.prices = old_location.prices.count()
+old_location.save()
+new_location.prices = new_location.prices.count()
+new_location.save()
+
+// SQL
 // example : old location is 593, new location is 46
 update prices set location_id = 46, location_osm_id = 5406986218 where owner = 'user' and location_id = 593 and date = '2024-06-27';
 update proofs set location_id = 46, location_osm_id = 5406986218 where owner = 'user' and location_id = 593 and date = '2024-06-27';
