@@ -50,6 +50,27 @@ Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().
 Proof.objects.filter(owner=username).count()
 ```
 
+## Proof
+
+### Fix proofs without locations
+
+```
+for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(location=None):
+   if proof.prices.count():
+      proof_prices_location_list = list(proof.prices.values_list("location", flat=True).distinct())
+      if len(proof_prices_location_list) == 1:
+         location = proof.prices.first().location
+         proof.location_osm_id = location.osm_id
+         proof.location_osm_type = location.osm_type
+         proof.save()
+      else:
+         print(proof, proof.prices.count(), proof_prices_location_list)
+
+// run afterwards
+for location in Location.objects.all():
+    location.update_price_count()
+```
+
 ## Locations
 
 
