@@ -64,11 +64,37 @@ for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(location=None):
          proof.location_osm_type = location.osm_type
          proof.save()
       else:
-         print(proof, proof.prices.count(), proof_prices_location_list)
+         print("different locations", proof, proof.prices.count(), proof_prices_location_list)
 
 // run afterwards
 for location in Location.objects.all():
     location.update_price_count()
+```
+
+### Fix proofs without date
+
+```
+for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(date=None):
+   if proof.prices.count():
+      proof_prices_date_list = list(proof.prices.values_list("date", flat=True).distinct())
+      if len(proof_prices_date_list) == 1:
+         proof.date = proof_prices_date_list[0]
+         proof.save()
+      else:
+         print("different dates", proof, proof.prices.count(), proof_prices_date_list)
+```
+
+### Fix proofs without currency
+
+```
+for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(currency=None):
+   if proof.prices.count():
+      proof_prices_currency_list = list(proof.prices.values_list("currency", flat=True).distinct())
+      if len(proof_prices_currency_list) == 1:
+         proof.currency = proof_prices_currency_list[0]
+         proof.save()
+      else:
+         print("different currencies", proof, proof.prices.count(), proof_prices_currency_list)
 ```
 
 ## Locations
