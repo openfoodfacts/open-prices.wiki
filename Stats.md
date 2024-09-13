@@ -1,10 +1,30 @@
-## Top products with prices
+## Products
+
+### Top products with prices
 
 `unique_scans_n`
 
 |Date|Flavor|Top 100|Top 1000|
 |---|---|---|---|
 |2024-08-24|OFF|80|567|
+|2024-09-13|OFF|81|583|
+
+```
+LIMIT = 100
+len(list(filter(lambda pc: pc != 0, list(Product.objects.order_by("-unique_scans_n")[:LIMIT].values_list("price_count", flat=True)))))
+```
+
+### Number of products with prices per flavor
+
+|Date|OFF|OPF|OBF|OPPF|
+|---|---|---|---|---|
+|2024-09-13|16046 / 3390281|201 / 15618|157 / 30634|33 / 9713|
+
+```
+from open_prices.products import constants as product_constants
+for flavor in product_constants.SOURCE_LIST:
+    print(flavor, Product.objects.filter(source=flavor).filter(price_count__gte=1).count(), "/", Product.objects.filter(source=flavor).count())
+```
 
 ## Top location OSM types
 
