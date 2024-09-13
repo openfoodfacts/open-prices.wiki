@@ -17,13 +17,13 @@ len(list(filter(lambda pc: pc != 0, list(queryset))))
 
 ### Number of products with prices per flavor
 
-|Date|OFF|OPF|OBF|OPPF|
-|---|---|---|---|---|
-|2024-09-13|16046 / 3390281|201 / 15618|157 / 30634|33 / 9713|
+|Date|OFF|OPF|OBF|OPPF|_unknown_|
+|---|---|---|---|---|---|
+|2024-09-13|16046 / 3390281|201 / 15618|157 / 30634|33 / 9713|2476 / 4441|
 
 ```
 from open_prices.products import constants as product_constants
-for flavor in product_constants.SOURCE_LIST:
+for flavor in product_constants.SOURCE_LIST + [None]:
     print(flavor, Product.objects.filter(source=flavor).filter(price_count__gte=1).count(), "/", Product.objects.filter(source=flavor).count())
 ```
 
