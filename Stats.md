@@ -27,7 +27,18 @@ for flavor in product_constants.SOURCE_LIST + [None]:
     print(flavor, Product.objects.filter(source=flavor).filter(price_count__gte=1).count(), "/", Product.objects.filter(source=flavor).count())
 ```
 
-## Top location OSM types
+## Locations
+
+### Top countries
+
+```
+from collections import Counter
+
+l = Price.objects.values_list("location__osm_address_country", flat=True)
+Counter(l)
+```
+
+### Top location OSM types
 
 ```
 from collections import Counter
