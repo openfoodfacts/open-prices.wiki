@@ -1,7 +1,13 @@
 ## Download and import a JSONL export
 
 ```
-// FastAPI
+// Django
+from openfoodfacts import Flavor
+from open_prices.common import openfoodfacts as common_openfoodfacts
+
+import_product_db(flavor=Flavor.opf)
+
+// FastAPI (old)
 from openfoodfacts import Flavor
 from app.db import session
 from app.tasks import import_product_db
@@ -140,10 +146,10 @@ For instance if you add a new field, and want to update all the existing locatio
 ```
 // Django
 from open_prices.locations.models import Location
+// TODO
 
 
-
-// FastAPI
+// FastAPI (old)
 import time
 from app.crud import get_locations, update_location
 from app.db import session
