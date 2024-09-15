@@ -5,7 +5,7 @@
 from openfoodfacts import Flavor
 from open_prices.common import openfoodfacts as common_openfoodfacts
 
-import_product_db(flavor=Flavor.opf)
+common_openfoodfacts.import_product_db(flavor=Flavor.opf)
 
 // FastAPI (old)
 from openfoodfacts import Flavor
