@@ -177,4 +177,5 @@ Counter(queryset)
 "L'Eau Vive": 200,
 'Satoriz Échirolles': 187,
 'Europris Xhibition': 175
+(...)
 ```
