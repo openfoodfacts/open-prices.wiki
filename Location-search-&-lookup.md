@@ -1,3 +1,5 @@
+# Search
+
 We need a location search engine to find the right OpenStreetMap elements (node, way or relation).
 
 https://wiki.openstreetmap.org/wiki/Geocoding
@@ -122,13 +124,61 @@ Good
 - fast
 - always up to date with OSM data
 
+# Lookup
+
+## Nominatim
+
+```
+from OSMPythonTools.nominatim import Nominatim
+client = Nominatim()
+client.query("node/4825695211", lookup=True).toJSON()
+
+[{
+  'place_id': 82899484,
+  'licence': 'Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright',
+  'osm_type': 'node',
+  'osm_id': 4825695211,
+  'lat': '48.8789789',
+  'lon': '2.3563569',
+  'class': 'shop',
+  'type': 'supermarket',
+  'place_rank': 30,
+  'importance': 9.317235065227768e-05,
+  'addresstype': 'shop',
+  'name': 'Carrefour City',
+  'display_name': 'Carrefour City, Rue La Fayette, Quartier Saint-Vincent-de-Paul, Paris 10e Arrondissement, Paris, Île-de-France, France métropolitaine, 75010, France',
+  'address': {'shop': 'Carrefour City',
+   'road': 'Rue La Fayette',
+   'city_block': 'Quartier Saint-Vincent-de-Paul',
+   'suburb': 'Paris 10e Arrondissement',
+   'city_district': 'Paris',
+   'city': 'Paris',
+   'ISO3166-2-lvl6': 'FR-75C',
+   'state': 'Île-de-France',
+   'ISO3166-2-lvl4': 'FR-IDF',
+   'region': 'France métropolitaine',
+   'postcode': '75010',
+   'country': 'France',
+   'country_code': 'fr'},
+  'boundingbox': ['48.8789289', '48.8790289', '2.3563069', '2.3564069']
+}]
+```
+
+```
+from OSMPythonTools.api import Api
+client = Api()
+client.query("node/4825695211")
+
+// xml (with brand, version,...)
+```
+
 ## Open Prices API
 
 ### Queries
 
 #### Examples
 
-https://prices.openfoodfacts.org/api/v1/locations?app_name=Open+Prices+Web+App
+https://prices.openfoodfacts.org/api/v1/locations/1?app_name=Open+Prices+Web+App
 
 #### Data
 
