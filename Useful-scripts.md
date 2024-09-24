@@ -170,3 +170,10 @@ for index, db_location in enumerate(db_locations):
             if index % 10 == 0:
                 time.sleep(1)
 ```
+
+## Scheduled tasks
+
+```
+// get latest location OSM fetch
+Task.objects.filter(func="open_prices.locations.tasks.fetch_and_save_data_from_openstreetmap").first().__dict__
+```
