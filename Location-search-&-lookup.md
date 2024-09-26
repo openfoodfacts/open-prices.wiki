@@ -169,7 +169,23 @@ from OSMPythonTools.api import Api
 client = Api()
 client.query("node/4825695211")
 
-// xml (with brand, version,...)
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.0.1 (1849 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="4825695211" visible="true" version="4" changeset="143388389" timestamp="2023-10-30T21:41:29Z" user="geisterwelt" uid="20505595" lat="48.8789789" lon="2.3563569">
+  <tag k="brand" v="Carrefour City"/>
+  <tag k="brand:wikidata" v="Q2940187"/>
+  <tag k="brand:wikipedia" v="fr:Carrefour City"/>
+  <tag k="check_date:opening_hours" v="2023-10-30"/>
+  <tag k="level" v="0"/>
+  <tag k="name" v="Carrefour City"/>
+  <tag k="opening_hours" v="Mo-Sa 07:00-22:00"/>
+  <tag k="operator" v="Groupe Carrefour"/>
+  <tag k="operator:wikidata" v="Q3117359"/>
+  <tag k="operator:wikipedia" v="fr:Groupe Carrefour"/>
+  <tag k="shop" v="supermarket"/>
+  <tag k="source" v="survey 01/2022"/>
+ </node>
+</osm>
 ```
 
 ## Open Prices API
