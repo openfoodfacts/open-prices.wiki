@@ -128,6 +128,8 @@ Good
 
 ## Nominatim
 
+https://github.com/mocnik-science/osm-python-tools/blob/main/docs/nominatim.md
+
 ```
 from OSMPythonTools.nominatim import Nominatim
 client = Nominatim()
@@ -163,6 +165,10 @@ client.query("node/4825695211", lookup=True).toJSON()
   'boundingbox': ['48.8789289', '48.8790289', '2.3563069', '2.3564069']
 }]
 ```
+
+## OSM API
+
+https://github.com/mocnik-science/osm-python-tools/blob/main/docs/api.md
 
 ```
 from OSMPythonTools.api import Api
