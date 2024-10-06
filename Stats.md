@@ -11,7 +11,7 @@
 
 ```
 LIMIT = 100
-queryset = Product.objects.order_by("-unique_scans_n")[:LIMIT].values_list("price_count", flat=True)
+queryset = Product.objects.filter(source="off").order_by("-unique_scans_n")[:LIMIT].values_list("price_count", flat=True)
 len(list(filter(lambda pc: pc != 0, list(queryset))))
 ```
 
