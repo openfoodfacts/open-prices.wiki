@@ -1,4 +1,6 @@
-## Download and import a JSONL export
+## JSONL data dumps
+
+### Download and import a data dump
 
 ```
 // Django
@@ -16,7 +18,7 @@ db = session()
 import_product_db(db=db, flavor=Flavor.opf)
 ```
 
-## Check if a code is inside a JSONL export
+### Check if a code is inside a data dump
 
 The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
 
@@ -56,7 +58,30 @@ Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().
 Proof.objects.filter(owner=username).count()
 ```
 
-## Proof
+## Prices
+
+### Delete duplicate prices
+
+```
+// price duplicates from mobile (Smoothie)
+// ignore duplicates receipt/GDPR
+// also deletes proofs (if the proof had only 1 price, the duplicate that will be deleted)
+
+DUPLICATE_FIELDS = ["product_code", "location_id", "date", "price", "currency"]
+for user in User.objects.all():
+    user_prices = list()
+
+    for price in Price.objects.select_related("proof").filter(owner=user.user_id, source__contains="Smoothie", proof__type__in=proof_constants.TYPE_SINGLE_SHOP_LIST).order_by("created"):
+        res = next((p for p in user_prices if all(getattr(p, duplicate_field) == getattr(price, duplicate_field) for duplicate_field in DUPLICATE_FIELDS)), None)
+        if res:
+            if price.proof.prices.count() == 1:
+                print("deleting proof", price.proof.id)
+                price.proof.delete()
+            print(user.user_id, "/ duplicate", price.id)
+            price.delete()
+        else:
+            user_prices.append(price)
+```
 
 ### Fix proofs without locations
 
@@ -104,7 +129,6 @@ for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(currency=None):
 ```
 
 ## Locations
-
 
 ### Fix a location
 
