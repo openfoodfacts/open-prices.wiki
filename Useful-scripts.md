@@ -62,10 +62,12 @@ Proof.objects.filter(owner=username).count()
 
 ### Delete duplicate prices
 
+- price duplicates from mobile (Smoothie)
+- ignore duplicates receipt/GDPR
+- also deletes proofs (if the proof had only 1 price, the duplicate that will be deleted)
+
 ```
-// price duplicates from mobile (Smoothie)
-// ignore duplicates receipt/GDPR
-// also deletes proofs (if the proof had only 1 price, the duplicate that will be deleted)
+from open_prices.proofs import constants as proof_constants
 
 DUPLICATE_FIELDS = ["product_code", "location_id", "date", "price", "currency"]
 for user in User.objects.all():
