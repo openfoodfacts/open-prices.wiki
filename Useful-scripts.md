@@ -60,6 +60,13 @@ Proof.objects.filter(owner=username).count()
 
 ## Prices
 
+### Prices per source
+
+```
+from collections import Counter
+Counter(Price.objects.values_list("source", flat=True))
+```
+
 ### Delete duplicate prices
 
 - price duplicates from mobile (Smoothie)
