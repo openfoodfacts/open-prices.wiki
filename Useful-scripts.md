@@ -1,32 +1,3 @@
-## JSONL data dumps
-
-### Download and import a data dump
-
-```
-// Django
-from openfoodfacts import Flavor
-from open_prices.common import openfoodfacts as common_openfoodfacts
-
-common_openfoodfacts.import_product_db(flavor=Flavor.opf)
-
-// FastAPI (old)
-from openfoodfacts import Flavor
-from app.db import session
-from app.tasks import import_product_db
-
-db = session()
-import_product_db(db=db, flavor=Flavor.opf)
-```
-
-### Check if a code is inside a data dump
-
-The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
-
-```
-gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl.gz
-grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
-```
-
 ## Prices
 
 ### Count
@@ -214,6 +185,35 @@ for index, db_location in enumerate(db_locations):
 
 ```
 Proof.objects.filter(owner=username).count()
+```
+
+## JSONL data dumps
+
+### Download and import a data dump
+
+```
+// Django
+from openfoodfacts import Flavor
+from open_prices.common import openfoodfacts as common_openfoodfacts
+
+common_openfoodfacts.import_product_db(flavor=Flavor.opf)
+
+// FastAPI (old)
+from openfoodfacts import Flavor
+from app.db import session
+from app.tasks import import_product_db
+
+db = session()
+import_product_db(db=db, flavor=Flavor.opf)
+```
+
+### Check if a code is inside a data dump
+
+The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
+
+```
+gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl.gz
+grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
 ```
 
 ## Scheduled tasks
