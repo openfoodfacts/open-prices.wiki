@@ -128,7 +128,7 @@ Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().
 ### Detect wrong barcodes
 
 ```
-from openfoodfacts.barcodes import has_valid_check_digit
+from openfoodfacts.barcode import has_valid_check_digit
 
 for product in Product.objects.prefetch_related("prices").filter(prices__isnull=False):
     if not has_valid_check_digit(product.code):
