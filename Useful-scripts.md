@@ -27,38 +27,13 @@ gzip -dk /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.j
 grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfacts-products.jsonl
 ```
 
-## Counts
+## Prices
 
-### Price count
+### Count
 
 ```
 Price.objects.filter(owner=username).count()
 ```
-
-### Location count
-
-```
-Price.objects.filter(owner=username).values_list("location_id", flat=True).distinct().count()
-```
-
-### Product count
-
-```
-// product in OFF DB
-Price.objects.filter(owner=u).values_list("product_id", flat=True).distinct().count()
-// product code (product in OFF DB + product not found)
-Price.objects.filter(owner=u).values_list("product_code", flat=True).distinct().count()
-// product category_tag
-Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().count()
-```
-
-### Proof count
-
-```
-Proof.objects.filter(owner=username).count()
-```
-
-## Prices
 
 ### Prices per source
 
@@ -137,7 +112,36 @@ for proof in Proof.objects.exclude(type="GDPR_REQUEST").filter(currency=None):
          print("different currencies", proof, proof.prices.count(), proof_prices_currency_list)
 ```
 
+## Products
+
+### Count
+
+```
+// product in OFF DB
+Price.objects.filter(owner=u).values_list("product_id", flat=True).distinct().count()
+// product code (product in OFF DB + product not found)
+Price.objects.filter(owner=u).values_list("product_code", flat=True).distinct().count()
+// product category_tag
+Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().count()
+```
+
+### Detect wrong barcodes
+
+```
+from openfoodfacts.barcodes import has_valid_check_digit
+
+for product in Product.objects.prefetch_related("prices").filter(prices__isnull=False):
+    if not has_valid_check_digit(product.code):
+        print(product.id, product.code)
+```
+
 ## Locations
+
+### Count
+
+```
+Price.objects.filter(owner=username).values_list("location_id", flat=True).distinct().count()
+```
 
 ### Fix a location
 
@@ -202,6 +206,14 @@ for index, db_location in enumerate(db_locations):
             print(index, "updated", db_location[0].id)
             if index % 10 == 0:
                 time.sleep(1)
+```
+
+## Proofs
+
+### Count
+
+```
+Proof.objects.filter(owner=username).count()
 ```
 
 ## Scheduled tasks
