@@ -194,6 +194,48 @@ client.query("node/4825695211")
 </osm>
 ```
 
+## Overpass API
+
+### Queries
+
+#### Examples
+
+https://overpass-api.de/api/interpreter?data=[out:json];node(id:652825274);out;
+
+#### Data
+
+```
+{
+    "version": 0.6,
+    "generator": "Overpass API 0.7.62.4 2390de5a",
+    "osm3s": {
+        "timestamp_osm_base": "2024-12-03T14:30:45Z",
+        "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "elements": [
+        {
+            "type": "node",
+            "id": 652825274,
+            "lat": 45.1805534,
+            "lon": 5.7153387,
+            "tags": {
+                "brand": "Monoprix",
+                "brand:wikidata": "Q3321241",
+                "brand:wikipedia": "en:Monoprix",
+                "check_date": "2024-05-16",
+                "contact:phone": "+33 4 76 96 20 09",
+                "contact:website": "https://www.monoprix.fr/200.html",
+                "name": "Monoprix",
+                "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-13:00",
+                "operator": "Groupe Casino",
+                "shop": "supermarket",
+                "wheelchair": "yes"
+            }
+        }
+    ]
+}
+```
+
 ## Open Prices API
 
 ### Queries
