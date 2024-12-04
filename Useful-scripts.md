@@ -96,6 +96,13 @@ Price.objects.filter(owner=u).values_list("product_code", flat=True).distinct().
 Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().count()
 ```
 
+### Top products without source
+
+```
+for product in Product.objects.filter(source=None).exclude(code__startswith=0, code__startswith=2).order_by("-price_count")[:50]:
+    print(product.code, product.price_count)
+```
+
 ### Detect wrong barcodes
 
 ```
