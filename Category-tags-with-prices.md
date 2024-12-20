@@ -1,3 +1,7 @@
+### Product vs Category prices
+
+context here: https://github.com/openfoodfacts/open-prices-frontend/issues/262
+
 ### Script to extract
 
 https://github.com/openfoodfacts/open-prices/wiki/Useful-scripts#prices-per-category
