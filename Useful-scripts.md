@@ -96,6 +96,14 @@ Price.objects.filter(owner=u).values_list("product_code", flat=True).distinct().
 Price.objects.filter(owner=u).values_list("category_tag", flat=True).distinct().count()
 ```
 
+### Prices per category
+
+```
+from collections import Counter
+Price.objects.filter(type="CATEGORY").count()
+Counter(Price.objects.filter(type="CATEGORY").values_list("category_tag", flat=True))
+```
+
 ### Top products without source
 
 ```
