@@ -28,6 +28,51 @@ for flavor in product_constants.SOURCE_LIST + [None]:
     print(flavor, Product.objects.filter(source=flavor).filter(price_count__gte=1).count(), "/", Product.objects.filter(source=flavor).count())
 ```
 
+## Proofs
+
+### Source stats
+
+// Counter(Proof.objects.values_list("source", flat=True))
+
+```
+Counter({
+None: 7363,
+'Open Prices Web App': 2341,
+'Smoothie - OpenFoodFacts': 1238,
+'API': 938,
+'Smoothie - OpenFoodFacts (4.16.1+1364)': 758,
+'Open Prices Web App (/proofs/add/multiple)': 650,
+'Open Prices Web App (/prices/add/multiple)': 634,
+'Smoothie - OpenFoodFacts (4.16.9+1402)': 193,
+'Open Prices Web App (/experiments/contribution-assistant)': 113,
+'Smoothie - OpenFoodFacts (4.16.0+1357)': 74,
+'Smoothie - OpenFoodFacts (4.16.0+1346)': 69,
+'Smoothie - OpenFoodFacts (4.16.0+1348)': 68,
+'Smoothie - OpenFoodFacts (4.17.0+1403)': 48,
+'Smoothie - OpenFoodFacts (0.0.0+734)': 33,
+'Open Prices Web App (/prices/add/single)': 23,
+'Smoothie - OpenFoodFacts (4.15.0+1345)': 21,
+'Smoothie - OpenFoodFacts (4.17.0+1402)': 17,
+'Smoothie - OpenFoodFacts (4.15.0+1331)': 10,
+'Open Prices Web App (/dashboard)': 8,
+'Smoothie - OpenFoodFacts (4.16.9+1390)': 7,
+'Smoothie - OpenFoodFacts (4.16.9+1383)': 6,
+'Smoothie - OpenFoodFacts (4.17.1+1405)': 4,
+'Smoothie - OpenFoodFacts (4.16.9+1377)': 3,
+'Open Prices Web App (/experiments/price-validator-assistant)': 3,
+'Smoothie - OpenFoodFacts (4.15.1+1334)': 2,
+'Smoothie - OpenFoodFacts (4.16.9+1368)': 2,
+'Smoothie - OpenFoodFacts (4.17.0+1404)': 2,
+'Open Prices Web App (/experiments)': 2,
+'Smoothie - OpenFoodFacts (4.16.9+1371)': 1,
+'Smoothie - OpenFoodFacts (4.16.9+1391)': 1,
+'Smoothie - OpenFoodFacts (4.16.9+1400)': 1,
+'Smoothie - OpenFoodFacts (4.14.0+1330)': 1,
+'Open Prices Web App (/proofs/add/single)': 1,
+'Smoothie - OpenFoodFacts (4.17.1+1408)': 1
+})
+```
+
 ## Locations
 
 ### Top countries
