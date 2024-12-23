@@ -1,3 +1,46 @@
+## Prices
+
+### Source stats
+
+```
+// Counter(Price.objects.values_list("source", flat=True))
+// 2024-12-23
+
+None: 27528,
+'Open Prices Web App': 11701,
+'API': 9946,
+'Open Prices Web App (/prices/add/multiple)': 4084,
+'Smoothie - OpenFoodFacts': 1979,
+'Open Prices Web App (/experiments/contribution-assistant)': 1252,
+'Smoothie - OpenFoodFacts (4.16.1+1364)': 871,
+'Open Prices Web App (/experiments/price-validator-assistant)': 331,
+'Smoothie - OpenFoodFacts (4.16.9+1402)': 277,
+'Smoothie - OpenFoodFacts (0.0.0+734)': 127,
+'Smoothie - OpenFoodFacts (4.16.0+1357)': 76,
+'Smoothie - OpenFoodFacts (4.16.0+1348)': 72,
+'Smoothie - OpenFoodFacts (4.17.0+1403)': 70,
+'Open Prices Web App (/prices/add/single)': 35,
+'Smoothie - OpenFoodFacts (4.16.0+1346)': 35,
+'Smoothie - OpenFoodFacts (4.15.0+1345)': 21,
+'Smoothie - OpenFoodFacts (4.17.0+1402)': 21,
+'Smoothie - OpenFoodFacts (4.15.0+1331)': 18,
+'Smoothie - OpenFoodFacts (4.16.9+1383)': 14,
+'Smoothie - OpenFoodFacts (4.16.9+1390)': 12,
+'Smoothie - OpenFoodFacts (4.16.9+1377)': 11,
+'Open Prices Web App (/prices)': 6,
+'Smoothie - OpenFoodFacts (4.17.0+1404)': 5,
+'Smoothie - OpenFoodFacts (4.16.9+1368)': 4,
+'Smoothie - OpenFoodFacts (4.17.1+1405)': 4,
+'Smoothie - OpenFoodFacts (4.17.1+1406)': 3,
+'Smoothie - OpenFoodFacts (4.15.1+1334)': 2,
+'Smoothie - OpenFoodFacts (4.16.9+1371)': 2,
+'Smoothie - OpenFoodFacts (4.16.9+1400)': 1,
+'MyMeals': 1,
+'Smoothie - OpenFoodFacts (4.16.9+1391)': 1,
+'Smoothie - OpenFoodFacts (4.14.0+1330)': 1,
+'Smoothie - OpenFoodFacts (4.17.1+1408)': 1
+```
+
 ## Products
 
 ### Top products with prices
@@ -32,10 +75,10 @@ for flavor in product_constants.SOURCE_LIST + [None]:
 
 ### Source stats
 
-// Counter(Proof.objects.values_list("source", flat=True))
-
 ```
-Counter({
+// Counter(Proof.objects.values_list("source", flat=True))
+// 2024-12-23
+
 None: 7363,
 'Open Prices Web App': 2341,
 'Smoothie - OpenFoodFacts': 1238,
@@ -70,7 +113,6 @@ None: 7363,
 'Smoothie - OpenFoodFacts (4.14.0+1330)': 1,
 'Open Prices Web App (/proofs/add/single)': 1,
 'Smoothie - OpenFoodFacts (4.17.1+1408)': 1
-})
 ```
 
 ## Locations
