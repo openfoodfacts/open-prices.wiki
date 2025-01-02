@@ -122,6 +122,20 @@ None: 7363,
 'Smoothie - OpenFoodFacts (4.17.1+1408)': 1
 ```
 
+## Price tags
+
+### Owners
+
+```
+from collections import Counter
+
+// proof owners
+Counter(PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof__owner", flat=True).distinct())
+
+// price tag "owners"
+Counter(PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof__owner", flat=True))
+```
+
 ## Locations
 
 ### Top countries
