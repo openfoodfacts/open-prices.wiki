@@ -124,13 +124,24 @@ None: 7363,
 
 ## Price tags
 
+### To validate
+
+```
+// price tag count
+PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).count()
+
+// proof involved count
+PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof_id", flat=True).distinct().count()
+```
+
 ### Owners
 
 ```
 from collections import Counter
 
 // proof owners
-Counter(PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof__owner", flat=True).distinct())
+proof_id_list = PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof_id", flat=True).distinct()
+Counter(Proof.objects.filter(id__in=proof_id_list).values_list("owner", flat=True))
 
 // price tag "owners"
 Counter(PriceTag.objects.filter(proof__ready_for_price_tag_validation=True, status=None).values_list("proof__owner", flat=True))
