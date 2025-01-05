@@ -10,7 +10,12 @@ Price.objects.filter(owner=username).count()
 
 ```
 from collections import Counter
+from datetime import datetime, date
+
 Counter(Price.objects.values_list("source", flat=True))
+
+// today
+Counter(Price.objects.filter(created__date=date.today()).values_list("source", flat=True))
 ```
 
 ### Delete duplicate prices
