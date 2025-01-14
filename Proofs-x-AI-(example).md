@@ -2,7 +2,7 @@ Example with https://prices.openfoodfacts.org/proofs/17766
 
 ## Classification
 
-```
+```json
 {
   "type": "CLASSIFICATION",
   "model_name": "price_proof_classification",
@@ -41,7 +41,7 @@ Example with https://prices.openfoodfacts.org/proofs/17766
 }
 ```
 
-```
+```python
 // code
 import json
 from open_prices.proofs.models import Proof
@@ -53,7 +53,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.first()).data)
 
 ## Object detection (Price tags)
 
-```
+```json
 {
   "type": "OBJECT_DETECTION",
   "model_name": "price_tag_detection",
@@ -78,7 +78,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.first()).data)
 }
 ```
 
-```
+```python
 // code
 import json
 from open_prices.proofs.models import Proof
@@ -94,7 +94,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
 
 ## OCR
 
-```
+```json
 {
   "responses": [
     {
@@ -8597,7 +8597,12 @@ json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
 }
 ```
 
+```bash
+gzip -dk <PATH>/img/0001/h4pWIXaJre.json.gz
+```
+
 # Another example using gemini
+
 Proof pic:
 
 <img src="https://github.com/user-attachments/assets/bdc8ea37-5072-4bf8-9d01-abd60a42ed97" height="300"/>
@@ -8627,34 +8632,50 @@ response = model.generate_content(
 Result:
 ```json
 {
- 'date': '05/09/24',
- 'prices': [
-   {'barcode': '3497917000136',
-   'price': 3.16,
-   'product_name': "CHIPS PAYSANNE SDG BRET'S 250G"},
-   {'barcode': '3256226387938',
-   'price': 2.33,
-   'product_name': 'SABLES NAPPES CHOC.LT UBIO200G'},
-   {'barcode': '3256221407266',
-   'price': 2.3,
-   'product_name': 'CHAMPIGNONS EMINCES U BIO 170G'},
-   {'barcode': '0217714000000',
-   'price': 5.67,
-   'product_name': 'ESC.DDE FINE LR LOUÉ X2 S/ATM'},
-   {'barcode': '3123930650026',
-   'price': 3.14,
-   'product_name': 'COMTE AOP LC34% ENTREMONT 200G'},
-   {'barcode': '3412290011074',
-   'price': 2.03,
-   'product_name': 'BEUR.MOULE DS80% P.BRETON 125G'},
-   {'barcode': '8005153003023',
-   'price': 2.85,
-   'product_name': 'I FRESCHI CHIF SPECK MONT.100G'},
-   {'barcode': '3606760066750',
-   'price': 0.99,
-   'product_name': 'LAITUE ICEBERG'}
+  "date": "05/09/24",
+  "prices": [
+    {
+      "barcode": "3497917000136",
+      "price": 3.16,
+      "product_name": "CHIPS PAYSANNE SDG BRET'S 250G"
+    },
+    {
+      "barcode": "3256226387938",
+      "price": 2.33,
+      "product_name": "SABLES NAPPES CHOC.LT UBIO200G"
+    },
+    {
+      "barcode": "3256221407266",
+      "price": 2.3,
+      "product_name": "CHAMPIGNONS EMINCES U BIO 170G"
+    },
+    {
+      "barcode": "0217714000000",
+      "price": 5.67,
+      "product_name": "ESC.DDE FINE LR LOUÉ X2 S/ATM"
+    },
+    {
+      "barcode": "3123930650026",
+      "price": 3.14,
+      "product_name": "COMTE AOP LC34% ENTREMONT 200G"
+    },
+    {
+      "barcode": "3412290011074",
+      "price": 2.03,
+      "product_name": "BEUR.MOULE DS80% P.BRETON 125G"
+    },
+    {
+      "barcode": "8005153003023",
+      "price": 2.85,
+      "product_name": "I FRESCHI CHIF SPECK MONT.100G"
+    },
+    {
+      "barcode": "3606760066750",
+      "price": 0.99,
+      "product_name": "LAITUE ICEBERG"
+    }
   ],
-  'store_address': '34 BLD ORNANO / 125 RUE DE CLIGNANCOURT PARIS 75018 FR',
-  'store_name': 'SUPER U'
+  "store_address": "34 BLD ORNANO / 125 RUE DE CLIGNANCOURT PARIS 75018 FR",
+  "store_name": "SUPER U"
 }
 ```
