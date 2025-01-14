@@ -8596,3 +8596,65 @@ json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
   "created_at": 1736867260
 }
 ```
+
+# Another example using gemini
+Proof pic:
+
+<img src="https://github.com/user-attachments/assets/bdc8ea37-5072-4bf8-9d01-abd60a42ed97" height="300"/>
+
+Prompt:
+```python
+model = genai.GenerativeModel(model_name="gemini-1.5-flash-latest")
+class Price(typing.TypedDict):
+    product_name: str
+    barcode: str
+    price: float
+
+class Receipt(typing.TypedDict):
+    store_name: str
+    store_address: str
+    date: str
+    prices: list[Price]
+
+response = model.generate_content(
+    [sample_file, "Extract store name, store address, date and list of barcodes, product name and prices for each barcode. Barcodes are EAN13"],
+    generation_config=genai.GenerationConfig(
+        response_mime_type="application/json", response_schema=Receipt
+    )
+)
+```
+
+Result:
+```json
+{
+ 'date': '05/09/24',
+ 'prices': [
+   {'barcode': '3497917000136',
+   'price': 3.16,
+   'product_name': "CHIPS PAYSANNE SDG BRET'S 250G"},
+   {'barcode': '3256226387938',
+   'price': 2.33,
+   'product_name': 'SABLES NAPPES CHOC.LT UBIO200G'},
+   {'barcode': '3256221407266',
+   'price': 2.3,
+   'product_name': 'CHAMPIGNONS EMINCES U BIO 170G'},
+   {'barcode': '0217714000000',
+   'price': 5.67,
+   'product_name': 'ESC.DDE FINE LR LOUÉ X2 S/ATM'},
+   {'barcode': '3123930650026',
+   'price': 3.14,
+   'product_name': 'COMTE AOP LC34% ENTREMONT 200G'},
+   {'barcode': '3412290011074',
+   'price': 2.03,
+   'product_name': 'BEUR.MOULE DS80% P.BRETON 125G'},
+   {'barcode': '8005153003023',
+   'price': 2.85,
+   'product_name': 'I FRESCHI CHIF SPECK MONT.100G'},
+   {'barcode': '3606760066750',
+   'price': 0.99,
+   'product_name': 'LAITUE ICEBERG'}
+  ],
+  'store_address': '34 BLD ORNANO / 125 RUE DE CLIGNANCOURT PARIS 75018 FR',
+  'store_name': 'SUPER U'
+}
+```
