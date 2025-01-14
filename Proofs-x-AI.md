@@ -1,14 +1,22 @@
-# PRICE_TAG proof
+# Models in production
+
+## Classification
+
+## Price tag detection
+
+## Price tag prediction
+
+# Example: PRICE_TAG proof
 
 todo
 
 ## Classification
 
-## Object detection (Price tags)
+## Price tag detection
 
-## Price tag predictions
+## Price tag prediction
 
-# RECEIPT proof
+# Example: RECEIPT proof
 
 The following example is with: https://prices.openfoodfacts.org/proofs/17766
 
@@ -8615,7 +8623,7 @@ gzip -dk <PATH>/img/0001/h4pWIXaJre.json.gz
 
 # Other experiments (not implemented)
 
-## Receipt x GeminiAI
+## Gemini on a receipt
 
 Proof pic:
 
