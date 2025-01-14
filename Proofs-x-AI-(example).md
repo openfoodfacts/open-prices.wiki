@@ -1,4 +1,16 @@
-Example with RECEIPT proof: https://prices.openfoodfacts.org/proofs/17766
+# PRICE_TAG proof
+
+todo
+
+## Classification
+
+## Object detection (Price tags)
+
+## Price tag predictions
+
+# RECEIPT proof
+
+The following example is with: https://prices.openfoodfacts.org/proofs/17766
 
 ## Classification
 
@@ -8601,7 +8613,9 @@ json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
 gzip -dk <PATH>/img/0001/h4pWIXaJre.json.gz
 ```
 
-# Another example using gemini
+# Other experiments (not implemented)
+
+## Receipt x GeminiAI
 
 Proof pic:
 
