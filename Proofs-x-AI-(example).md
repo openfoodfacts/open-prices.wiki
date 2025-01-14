@@ -1,4 +1,4 @@
-Example with https://prices.openfoodfacts.org/proofs/17766
+Example with RECEIPT proof: https://prices.openfoodfacts.org/proofs/17766
 
 ## Classification
 
