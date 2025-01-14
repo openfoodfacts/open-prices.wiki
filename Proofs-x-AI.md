@@ -1,3 +1,8 @@
+# Context
+
+- https://github.com/openfoodfacts/open-prices/discussions/560
+- https://github.com/openfoodfacts/open-prices/discussions/526#discussioncomment-11323772
+
 # Models in production
 
 ## Classification
