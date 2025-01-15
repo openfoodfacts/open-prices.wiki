@@ -5,27 +5,42 @@
 
 # Models in production
 
-## Classification
+## Type prediction (classification)
 
-## Price tag detection
+When a proof is created, an in-house model predict's the proof's type (Receipt, Price Tag...).
+- the result is stored in the `ProofPrediction` table
 
-## Price tag prediction
+## OCR
+
+When a proof is created, we send the image to Google Cloud Vision API
+- the result is stored in a `json.gz` file
+- we currently do not use this data in the app
+- see [#320](https://github.com/openfoodfacts/open-prices/issues/320) for more details
+
+## Price tags detection
+
+When a proof is created, and if it is of type PRICE_TAG, an in-house model detects the price tags bounding boxes.
+- the result is stored in the `ProofPrediction` table
+
+## Price tags prediction
 
 # Example: PRICE_TAG proof
 
 todo
 
-## Classification
+## Type prediction (classification)
 
-## Price tag detection
+## OCR
 
-## Price tag prediction
+## Price tags detection
+
+## Price tags prediction
 
 # Example: RECEIPT proof
 
 The following example is with: https://prices.openfoodfacts.org/proofs/17766
 
-## Classification
+## Type prediction (classification)
 
 ```json
 {
@@ -76,7 +91,11 @@ p = Proof.objects.get(id=17766)
 json.dumps(ProofPredictionSerializer(p.predictions.first()).data)
 ```
 
-## Object detection (Price tags)
+## OCR
+
+## Price tags detection
+
+(no data here because the example proof is a receipt)
 
 ```json
 {
@@ -113,7 +132,7 @@ p = Proof.objects.get(id=17766)
 json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
 ```
 
-## Price tag predictions
+## Price tags prediction
 
 (no data here because the example proof is a receipt)
 
