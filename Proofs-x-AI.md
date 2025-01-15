@@ -9,6 +9,7 @@
 
 When a proof is created, an in-house model predict's the proof's type (Receipt, Price Tag...).
 - the result is stored in the `ProofPrediction` table
+- see [#394](https://github.com/openfoodfacts/open-prices/issues/394) & [#511](https://github.com/openfoodfacts/open-prices/issues/511) for more details
 
 ## OCR
 
@@ -16,6 +17,7 @@ When a proof is created, we send the image to Google Cloud Vision API
 - the result is stored in a `json.gz` file
 - we currently do not use this data in the app
 - see [#320](https://github.com/openfoodfacts/open-prices/issues/320) for more details
+- an alternative could be to call a GenAI API instead (see [#681](https://github.com/openfoodfacts/open-prices/issues/681))
 
 ## Price tags detection
 
@@ -23,6 +25,11 @@ When a proof is created, and if it is of type PRICE_TAG, an in-house model detec
 - the result is stored in the `ProofPrediction` table
 
 ## Price tags prediction
+
+When price tag have finished being detected, they are stored in a `PriceTag` table.
+We then call a GenAI API to extract data (barcode or category, price) from these images.
+- the result is stored in the `PriceTagPrediction` table
+- see [#569](https://github.com/openfoodfacts/open-prices/issues/569) & [#611](https://github.com/openfoodfacts/open-prices/issues/611) for more details
 
 # Example: PRICE_TAG proof
 
