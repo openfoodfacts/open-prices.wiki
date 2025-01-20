@@ -33,15 +33,417 @@ For each `PriceTag` created, we call a GenAI API to extract data (barcode or cat
 
 # Example: PRICE_TAG proof
 
-todo
+The following example is with: https://prices.openfoodfacts.org/proofs/8252
 
 ## Type prediction (classification)
 
+```json
+{
+  "type": "CLASSIFICATION",
+  "model_name": "price_proof_classification",
+  "model_version": "price_proof_classification-1.0",
+  "created": "2024-12-05T12:14:41.963952Z",
+  "data": {
+    "prediction": [
+      { "label": "SHELF", "score": 0.9832165837287903 },
+      { "label": "PRICE_TAG", "score": 0.016626523807644844 },
+      { "label": "OTHER", "score": 0.00014365075912792236 },
+      { "label": "WEB_PRINT", "score": 1.2455308933567721e-5 },
+      { "label": "PRODUCT_WITH_PRICE", "score": 7.945951097099169e-7 },
+      { "label": "RECEIPT", "score": 2.463822568188334e-8 }
+    ]
+  },
+  "value": "SHELF",
+  "max_confidence": 0.9832165837287903
+}
+```
+
+```python
+// code
+import json
+from open_prices.proofs.models import Proof
+from open_prices.api.proofs.serializers import ProofPredictionSerializer
+
+p = Proof.objects.get(id=8252)
+json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proof_classification").first()).data)
+```
+
 ## OCR
+
+todo
 
 ## Price tags detection
 
+```json
+{
+  "type": "OBJECT_DETECTION",
+  "model_name": "price_tag_detection",
+  "model_version": "price_tag_detection-1.0",
+  "created": "2024-12-20T20:57:31.893267Z",
+  "data": {
+    "objects": [
+      {
+        "label": "price_tag",
+        "score": 0.916895866394043,
+        "bounding_box": [
+          0.7992491126060486, 0.2696995437145233, 0.9591411352157593,
+          0.47904887795448303
+        ]
+      },
+      {
+        "label": "price_tag",
+        "score": 0.9122895002365112,
+        "bounding_box": [
+          0.805593729019165, 0.5256073474884033, 0.9663832187652588,
+          0.6780411005020142
+        ]
+      },
+      {
+        "label": "price_tag",
+        "score": 0.9113151431083679,
+        "bounding_box": [
+          0.8111277222633362, 0.7472336888313293, 0.9767966270446777,
+          0.97723388671875
+        ]
+      },
+      {
+        "label": "price_tag",
+        "score": 0.9110130071640015,
+        "bounding_box": [
+          0.7863739132881165, 0.0002527872857172042, 0.9458519816398621,
+          0.21078945696353912
+        ]
+      }
+    ]
+  },
+  "value": null,
+  "max_confidence": 0.916895866394043
+}
+```
+
+```python
+// code
+import json
+from open_prices.proofs.models import Proof
+from open_prices.api.proofs.serializers import ProofPredictionSerializer
+
+p = Proof.objects.get(id=8252)
+json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_tag_detection").first()).data)
+```
+
 ## Price tags prediction
+
+```json
+[
+  {
+    "id": 16071,
+    "price_id": 31458,
+    "predictions": [
+      {
+        "type": "PRICE_TAG_EXTRACTION",
+        "model_name": "gemini",
+        "model_version": "gemini-1.5-flash",
+        "created": "2024-12-20T20:57:36.914318Z",
+        "data": {
+          "unit": "UNIT",
+          "price": 4.25,
+          "origin": "unknown",
+          "barcode": "3092718637361",
+          "organic": false,
+          "product": "other"
+        }
+      }
+    ],
+    "proof": {
+      "id": 8252,
+      "location_id": 8,
+      "location": {
+        "id": 8,
+        "type": "OSM",
+        "osm_id": 398056954,
+        "osm_type": "WAY",
+        "osm_name": "Monoprix",
+        "osm_display_name": "Monoprix, Marceau, Championnet, Secteur 2, Grenoble, Is\\u00e8re, Auvergne-Rh\\u00f4ne-Alpes, France m\\u00e9tropolitaine, 38000, France",
+        "osm_tag_key": "shop",
+        "osm_tag_value": "supermarket",
+        "osm_brand": "Monoprix",
+        "osm_address_postcode": "38000",
+        "osm_address_city": "Grenoble",
+        "osm_address_country": "France",
+        "osm_address_country_code": "FR",
+        "osm_lat": "45.1833397",
+        "osm_lon": "5.7220644",
+        "osm_version": 12,
+        "website_url": null,
+        "price_count": 463,
+        "user_count": 3,
+        "product_count": 440,
+        "proof_count": 249,
+        "created": "2023-12-24T09:02:10.300559Z",
+        "updated": "2024-08-17T21:46:18.557178Z"
+      },
+      "file_path": "0009/XbsQ4nF90q.webp",
+      "mimetype": "image/webp",
+      "type": "PRICE_TAG",
+      "image_thumb_path": "0009/XbsQ4nF90q.400.webp",
+      "location_osm_id": 398056954,
+      "location_osm_type": "WAY",
+      "date": "2024-08-16",
+      "currency": "EUR",
+      "receipt_price_count": null,
+      "receipt_price_total": null,
+      "ready_for_price_tag_validation": false,
+      "price_count": 4,
+      "owner": "bcd4e6",
+      "created": "2024-08-17T15:16:06.370365Z",
+      "updated": "2024-08-17T21:46:18.567789Z"
+    },
+    "bounding_box": [
+      0.7863739132881165, 0.0002527872857172042, 0.9458519816398621,
+      0.21078945696353912
+    ],
+    "status": 1,
+    "model_version": "price_tag_detection-1.0",
+    "created_by": null,
+    "updated_by": null,
+    "created": "2024-12-20T20:57:31.904391Z",
+    "updated": "2024-12-21T21:36:25.800060Z"
+  },
+  {
+    "id": 16069,
+    "price_id": 31460,
+    "predictions": [
+      {
+        "type": "PRICE_TAG_EXTRACTION",
+        "model_name": "gemini",
+        "model_version": "gemini-1.5-flash",
+        "created": "2024-12-20T20:57:36.908578Z",
+        "data": {
+          "unit": "UNIT",
+          "price": 3.0,
+          "origin": "unknown",
+          "barcode": "3092718637033",
+          "organic": false,
+          "product": "other"
+        }
+      }
+    ],
+    "proof": {
+      "id": 8252,
+      "location_id": 8,
+      "location": {
+        "id": 8,
+        "type": "OSM",
+        "osm_id": 398056954,
+        "osm_type": "WAY",
+        "osm_name": "Monoprix",
+        "osm_display_name": "Monoprix, Marceau, Championnet, Secteur 2, Grenoble, Is\\u00e8re, Auvergne-Rh\\u00f4ne-Alpes, France m\\u00e9tropolitaine, 38000, France",
+        "osm_tag_key": "shop",
+        "osm_tag_value": "supermarket",
+        "osm_brand": "Monoprix",
+        "osm_address_postcode": "38000",
+        "osm_address_city": "Grenoble",
+        "osm_address_country": "France",
+        "osm_address_country_code": "FR",
+        "osm_lat": "45.1833397",
+        "osm_lon": "5.7220644",
+        "osm_version": 12,
+        "website_url": null,
+        "price_count": 463,
+        "user_count": 3,
+        "product_count": 440,
+        "proof_count": 249,
+        "created": "2023-12-24T09:02:10.300559Z",
+        "updated": "2024-08-17T21:46:18.557178Z"
+      },
+      "file_path": "0009/XbsQ4nF90q.webp",
+      "mimetype": "image/webp",
+      "type": "PRICE_TAG",
+      "image_thumb_path": "0009/XbsQ4nF90q.400.webp",
+      "location_osm_id": 398056954,
+      "location_osm_type": "WAY",
+      "date": "2024-08-16",
+      "currency": "EUR",
+      "receipt_price_count": null,
+      "receipt_price_total": null,
+      "ready_for_price_tag_validation": false,
+      "price_count": 4,
+      "owner": "bcd4e6",
+      "created": "2024-08-17T15:16:06.370365Z",
+      "updated": "2024-08-17T21:46:18.567789Z"
+    },
+    "bounding_box": [
+      0.805593729019165, 0.5256073474884033, 0.9663832187652588,
+      0.6780411005020142
+    ],
+    "status": 1,
+    "model_version": "price_tag_detection-1.0",
+    "created_by": null,
+    "updated_by": null,
+    "created": "2024-12-20T20:57:31.899192Z",
+    "updated": "2024-12-23T11:32:52.440424Z"
+  },
+  {
+    "id": 16070,
+    "price_id": 31461,
+    "predictions": [
+      {
+        "type": "PRICE_TAG_EXTRACTION",
+        "model_name": "gemini",
+        "model_version": "gemini-1.5-flash",
+        "created": "2024-12-20T20:57:36.911888Z",
+        "data": {
+          "unit": "UNIT",
+          "price": 3.0,
+          "origin": "unknown",
+          "barcode": "3092718637064",
+          "organic": false,
+          "product": "other"
+        }
+      }
+    ],
+    "proof": {
+      "id": 8252,
+      "location_id": 8,
+      "location": {
+        "id": 8,
+        "type": "OSM",
+        "osm_id": 398056954,
+        "osm_type": "WAY",
+        "osm_name": "Monoprix",
+        "osm_display_name": "Monoprix, Marceau, Championnet, Secteur 2, Grenoble, Is\\u00e8re, Auvergne-Rh\\u00f4ne-Alpes, France m\\u00e9tropolitaine, 38000, France",
+        "osm_tag_key": "shop",
+        "osm_tag_value": "supermarket",
+        "osm_brand": "Monoprix",
+        "osm_address_postcode": "38000",
+        "osm_address_city": "Grenoble",
+        "osm_address_country": "France",
+        "osm_address_country_code": "FR",
+        "osm_lat": "45.1833397",
+        "osm_lon": "5.7220644",
+        "osm_version": 12,
+        "website_url": null,
+        "price_count": 463,
+        "user_count": 3,
+        "product_count": 440,
+        "proof_count": 249,
+        "created": "2023-12-24T09:02:10.300559Z",
+        "updated": "2024-08-17T21:46:18.557178Z"
+      },
+      "file_path": "0009/XbsQ4nF90q.webp",
+      "mimetype": "image/webp",
+      "type": "PRICE_TAG",
+      "image_thumb_path": "0009/XbsQ4nF90q.400.webp",
+      "location_osm_id": 398056954,
+      "location_osm_type": "WAY",
+      "date": "2024-08-16",
+      "currency": "EUR",
+      "receipt_price_count": null,
+      "receipt_price_total": null,
+      "ready_for_price_tag_validation": false,
+      "price_count": 4,
+      "owner": "bcd4e6",
+      "created": "2024-08-17T15:16:06.370365Z",
+      "updated": "2024-08-17T21:46:18.567789Z"
+    },
+    "bounding_box": [
+      0.8111277222633362, 0.7472336888313293, 0.9767966270446777,
+      0.97723388671875
+    ],
+    "status": 1,
+    "model_version": "price_tag_detection-1.0",
+    "created_by": null,
+    "updated_by": null,
+    "created": "2024-12-20T20:57:31.901778Z",
+    "updated": "2024-12-23T11:32:52.450979Z"
+  },
+  {
+    "id": 16068,
+    "price_id": 31459,
+    "predictions": [
+      {
+        "type": "PRICE_TAG_EXTRACTION",
+        "model_name": "gemini",
+        "model_version": "gemini-1.5-flash",
+        "created": "2024-12-20T20:57:36.905235Z",
+        "data": {
+          "unit": "UNIT",
+          "price": 4.23,
+          "origin": "unknown",
+          "barcode": "3092718637392",
+          "organic": false,
+          "product": "en:berries"
+        }
+      }
+    ],
+    "proof": {
+      "id": 8252,
+      "location_id": 8,
+      "location": {
+        "id": 8,
+        "type": "OSM",
+        "osm_id": 398056954,
+        "osm_type": "WAY",
+        "osm_name": "Monoprix",
+        "osm_display_name": "Monoprix, Marceau, Championnet, Secteur 2, Grenoble, Is\\u00e8re, Auvergne-Rh\\u00f4ne-Alpes, France m\\u00e9tropolitaine, 38000, France",
+        "osm_tag_key": "shop",
+        "osm_tag_value": "supermarket",
+        "osm_brand": "Monoprix",
+        "osm_address_postcode": "38000",
+        "osm_address_city": "Grenoble",
+        "osm_address_country": "France",
+        "osm_address_country_code": "FR",
+        "osm_lat": "45.1833397",
+        "osm_lon": "5.7220644",
+        "osm_version": 12,
+        "website_url": null,
+        "price_count": 463,
+        "user_count": 3,
+        "product_count": 440,
+        "proof_count": 249,
+        "created": "2023-12-24T09:02:10.300559Z",
+        "updated": "2024-08-17T21:46:18.557178Z"
+      },
+      "file_path": "0009/XbsQ4nF90q.webp",
+      "mimetype": "image/webp",
+      "type": "PRICE_TAG",
+      "image_thumb_path": "0009/XbsQ4nF90q.400.webp",
+      "location_osm_id": 398056954,
+      "location_osm_type": "WAY",
+      "date": "2024-08-16",
+      "currency": "EUR",
+      "receipt_price_count": null,
+      "receipt_price_total": null,
+      "ready_for_price_tag_validation": false,
+      "price_count": 4,
+      "owner": "bcd4e6",
+      "created": "2024-08-17T15:16:06.370365Z",
+      "updated": "2024-08-17T21:46:18.567789Z"
+    },
+    "bounding_box": [
+      0.7992491126060486, 0.2696995437145233, 0.9591411352157593,
+      0.47904887795448303
+    ],
+    "status": 1,
+    "model_version": "price_tag_detection-1.0",
+    "created_by": null,
+    "updated_by": null,
+    "created": "2024-12-20T20:57:31.896261Z",
+    "updated": "2024-12-21T21:36:25.782722Z"
+  }
+]
+```
+
+```python
+// code
+import json
+from django.core.serializers.json import DjangoJSONEncoder
+from open_prices.proofs.models import Proof
+from open_prices.api.proofs.serializers import PriceTagFullSerializer
+
+p = Proof.objects.get(id=8252)
+json.dumps(PriceTagFullSerializer(p.price_tags.all(), many=True).data, cls=DjangoJSONEncoder)
+```
 
 # Example: RECEIPT proof
 
@@ -95,7 +497,7 @@ from open_prices.proofs.models import Proof
 from open_prices.api.proofs.serializers import ProofPredictionSerializer
 
 p = Proof.objects.get(id=17766)
-json.dumps(ProofPredictionSerializer(p.predictions.first()).data)
+json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proof_classification").first()).data)
 ```
 
 ## OCR
@@ -103,41 +505,6 @@ json.dumps(ProofPredictionSerializer(p.predictions.first()).data)
 ## Price tags detection
 
 (no data here because the example proof is a receipt)
-
-```json
-{
-  "type": "OBJECT_DETECTION",
-  "model_name": "price_tag_detection",
-  "model_version": "price_tag_detection-1.0",
-  "created": "2025-01-11T17:21:48.921708Z",
-  "data": {
-    "objects": [
-      {
-        "label": "price_tag",
-        "score": 0.8913729786872864,
-        "bounding_box": [
-          0,
-          0.11772206425666809,
-          0.40537911653518677,
-          0.9268485307693481
-        ]
-      }
-    ]
-  },
-  "value": null,
-  "max_confidence": 0.8913729786872864
-}
-```
-
-```python
-// code
-import json
-from open_prices.proofs.models import Proof
-from open_prices.api.proofs.serializers import ProofPredictionSerializer
-
-p = Proof.objects.get(id=17766)
-json.dumps(ProofPredictionSerializer(p.predictions.last()).data)
-```
 
 ## Price tags prediction
 
