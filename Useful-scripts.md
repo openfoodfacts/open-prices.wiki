@@ -242,3 +242,19 @@ grep -r 5702017582931 /home/<user>/.cache/openfoodfacts/datasets/openproductsfac
 // get latest location OSM fetch
 Task.objects.filter(func="open_prices.locations.tasks.fetch_and_save_data_from_openstreetmap").first().__dict__
 ```
+
+## Moderation
+
+### Absurd products
+
+Most likely coming from the price validation page.
+Loop and delete 1 by 1 one to have the pre/post delete signals working.
+
+```
+from django.db.models.functions import Length
+
+for product in Product.objects.annotate(code_len=Length('code')).filter(code_len__gt=13, source=None):
+  for price in product.prices.all():
+    price.delete()  # will also reset any price_tag data
+  product.delete()
+```
