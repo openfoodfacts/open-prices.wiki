@@ -247,6 +247,8 @@ Task.objects.filter(func="open_prices.locations.tasks.fetch_and_save_data_from_o
 
 ### Absurd products
 
+Absurd = barcode length > 13 ; other ?
+
 Most likely coming from the price validation page.
 Loop and delete 1 by 1 one to have the pre/post delete signals working.
 
