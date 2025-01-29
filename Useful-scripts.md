@@ -225,6 +225,9 @@ from app.tasks import import_product_db
 
 db = session()
 import_product_db(db=db, flavor=Flavor.opf)
+
+// curl
+curl https://world.openproductsfacts.org/data/openproductfacts-products.jsonl.gz  --output openproductfacts-products.jsonl.gz
 ```
 
 ### Check if a code is inside a data dump
