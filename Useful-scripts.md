@@ -272,7 +272,7 @@ Loop and delete 1 by 1 one to have the pre/post delete signals working:
 from django.db.models.functions import Length
 
 for product in Product.objects.annotate(code_len=Length('code')).filter(code_len__gt=13, source=None):
-  for price in product.prices.all():
+  for price in product.prices.filter(source__contains="/experiments/price-validation-assistant").all():
     price.delete()
   product.delete()
 ```
