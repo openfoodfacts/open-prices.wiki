@@ -248,18 +248,31 @@ Task.objects.filter(func="open_prices.locations.tasks.fetch_and_save_data_from_o
 
 ## Moderation
 
+### Wrong price
+
+Loop and delete 1 by 1 one to have the pre/post signals working:
+- price pre_delete: resets linked price_tags
+- price post_delete: update counts
+
+```
+
+```
+
 ### Absurd products
 
 Absurd = barcode length > 13 ; other ?
 
 Most likely coming from the price validation page.
-Loop and delete 1 by 1 one to have the pre/post delete signals working.
+
+Loop and delete 1 by 1 one to have the pre/post delete signals working:
+- price pre_delete: resets linked price_tags
+- price post_delete: update counts
 
 ```
 from django.db.models.functions import Length
 
 for product in Product.objects.annotate(code_len=Length('code')).filter(code_len__gt=13, source=None):
   for price in product.prices.all():
-    price.delete()  # will also reset any price_tag data
+    price.delete()
   product.delete()
 ```
