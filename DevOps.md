@@ -21,7 +21,8 @@ POSTGRES_DB=open_prices POSTGRES_USER=open_prices_team POSTGRES_PASSWORD=passwor
 ```
 // logs
 docker logs open_prices-api-1 -f
-docker logs open_prices-scheduler-1
+docker logs open_prices-scheduler-1 -f
+docker logs open_prices-update-listener-1 -f
 
 // exec
 docker exec -it open_prices-api-1 python
