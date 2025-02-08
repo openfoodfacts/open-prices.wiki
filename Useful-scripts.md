@@ -141,22 +141,9 @@ Useful to update a location if the user did a mistake (goal: replace this with a
 
 ```
 // Django
-new_location, created = Location.objects.get_or_create(osm_id=<location_osm_id>, osm_type=<location_osm_type>)
-proof = Proof.objects.get(id=<proof_id>)
-old_location = proof.location
-proof.location_id = new_location.id
-proof.location_osm_id = new_location.osm_id
-proof.location_osm_type = new_location.osm_type
-proof.save()
-for price in proof.objects.all():
-    price.location_id = new_location.id
-    price.location_osm_id = new_location.osm_id
-    price.location_osm_type = new_location.osm_type
-    price.save()
-old_location.prices = old_location.prices.count()
-old_location.save()
-new_location.prices = new_location.prices.count()
-new_location.save()
+for proof in Proof.objects.filter(location_id=<old_location_id>):
+    proof.update_location(<new_location_osm_id>, <new_location_osm_type>)
+    # proof's prices will be updated in the post_save signal
 
 // SQL
 // example : old location is 593, new location is 46
@@ -258,6 +245,10 @@ Loop and delete 1 by 1 one to have the pre/post signals working:
 for price in Price.objects.filter(id__in=[X, Y, Z]):
   price.delete()
 ```
+
+### Fix location
+
+
 
 ### Absurd products
 
