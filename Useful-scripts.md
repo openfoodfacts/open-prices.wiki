@@ -116,13 +116,18 @@ for product in Product.objects.filter(source=None).exclude(code__startswith=0, c
     print(product.code, product.price_count)
 ```
 
-### Detect wrong barcodes
+### Invalid barcodes
 
 ```
-from openfoodfacts.barcode import has_valid_check_digit
+import openfoodfacts
+
+count = 0
+for product_code in Product.objects.filter(source=None).values_list("code", flat=True):
+    if not openfoodfacts.barcode.has_valid_check_digit(product_code):
+        count += 1
 
 for product in Product.objects.prefetch_related("prices").filter(prices__isnull=False):
-    if not has_valid_check_digit(product.code):
+    if not openfoodfacts.barcode.has_valid_check_digit(product.code):
         print(product.id, product.code)
 ```
 
@@ -193,6 +198,10 @@ for index, db_location in enumerate(db_locations):
 ```
 Proof.objects.filter(owner=username).count()
 ```
+
+## Price tags
+
+
 
 ## JSONL data dumps
 
