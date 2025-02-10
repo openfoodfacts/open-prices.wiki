@@ -342,6 +342,9 @@ https://github.com/openfoodfacts/open-prices/wiki/Useful-scripts#prices-per-cate
 
 ### 20/12/2024
 
+- ? prices
+- 268 different category_tag
+
 ```
 'en:bananas': 128,
 'en:tomatoes': 114,
