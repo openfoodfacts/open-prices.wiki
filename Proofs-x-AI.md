@@ -19,23 +19,29 @@ When a proof is created, we send the image to Google Cloud Vision API
 - see [#320](https://github.com/openfoodfacts/open-prices/issues/320) for more details
 - an alternative could be to call a GenAI API instead (see [#681](https://github.com/openfoodfacts/open-prices/issues/681))
 
-## Price tags detection
+## Price tags
 
-When a proof is created, and if it is of type PRICE_TAG, an in-house model detects the price tags bounding boxes.
+### Price tags detection
+
+When a `PRICE_TAG` proof is created an in-house model detects the price tags bounding boxes.
 - the result is stored in the `ProofPrediction` table
 - and the list of bounding boxes is used to create corresponding `PriceTag` objects
 
-## Price tags prediction
+### Price tags prediction
 
 For each `PriceTag` created, we call a GenAI API to extract data (barcode or category, price) from these images.
 - the result is stored in the `PriceTagPrediction` table
 - see [#569](https://github.com/openfoodfacts/open-prices/issues/569) & [#611](https://github.com/openfoodfacts/open-prices/issues/611) for more details
 
-# Example: PRICE_TAG proof
+## Receipts
+
+# Examples
+
+## Example: PRICE_TAG proof
 
 The following example is with: https://prices.openfoodfacts.org/proofs/8252
 
-## Type prediction (classification)
+### Type prediction (classification)
 
 ```json
 {
@@ -68,11 +74,11 @@ p = Proof.objects.get(id=8252)
 json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proof_classification").first()).data)
 ```
 
-## OCR
+### OCR
 
 todo
 
-## Price tags detection
+### Price tags detection
 
 ```json
 {
@@ -131,7 +137,7 @@ p = Proof.objects.get(id=8252)
 json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_tag_detection").first()).data)
 ```
 
-## Price tags prediction
+### Price tags prediction
 
 ```json
 [
@@ -445,11 +451,11 @@ p = Proof.objects.get(id=8252)
 json.dumps(PriceTagFullSerializer(p.price_tags.all(), many=True).data, cls=DjangoJSONEncoder)
 ```
 
-# Example: RECEIPT proof
+## Example: RECEIPT proof
 
 The following example is with: https://prices.openfoodfacts.org/proofs/17766
 
-## Type prediction (classification)
+### Type prediction (classification)
 
 ```json
 {
@@ -500,17 +506,17 @@ p = Proof.objects.get(id=17766)
 json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proof_classification").first()).data)
 ```
 
-## OCR
+### OCR
 
-## Price tags detection
-
-(no data here because the example proof is a receipt)
-
-## Price tags prediction
+### Price tags detection
 
 (no data here because the example proof is a receipt)
 
-## OCR
+### Price tags prediction
+
+(no data here because the example proof is a receipt)
+
+### OCR
 
 ```json
 {
