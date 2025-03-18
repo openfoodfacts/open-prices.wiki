@@ -21,6 +21,10 @@ When a proof is created, we send the image to Google Cloud Vision API
 
 ## Price tags
 
+```
+Proof > ProofPrediction > PriceTag > PriceTagPrediction
+```
+
 ### Price tags detection
 
 When a `PRICE_TAG` proof is created an in-house model detects the price tags bounding boxes.
@@ -34,6 +38,8 @@ For each `PriceTag` created, we call a GenAI API to extract data (barcode or cat
 - see [#569](https://github.com/openfoodfacts/open-prices/issues/569) & [#611](https://github.com/openfoodfacts/open-prices/issues/611) for more details
 
 ## Receipts
+
+soon
 
 # Examples
 
