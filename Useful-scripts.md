@@ -257,7 +257,7 @@ for price in Price.objects.filter(id__in=[X, Y, Z]):
 
 ### Fix location
 
-
+See https://github.com/openfoodfacts/open-prices/wiki/Useful-scripts#fix-a-location
 
 ### Absurd products
 
