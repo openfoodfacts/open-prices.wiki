@@ -11,6 +11,36 @@
 - 90k : 2025-03-21 (+25 days)
 - 100k : 2025-05-08 (+48 days)
 
+### Last month stats
+
+```
+year = 2025
+month = 9  # september
+current_challenge_id = 4
+
+proof_qs = Proof.objects.filter(created__year=year, created__month=month)
+print("Number of proofs", proof_qs.count())
+print("Number of proofs per type", Counter(proof_qs.values_list("type", flat=True)))
+print("Top uploaders", Counter(proof_qs.values_list("owner", flat=True)))
+print("Number of different uploaders", len(Counter(proof_qs.values_list("owner", flat=True))))
+print("Proofs per source", Counter(proof_qs.annotate(source_annotated=Case(When(source__startswith="Smoothie", then=Value("mobile")), When(source__startswith="Open Prices Web App", then=Value("web")), default=F("source"), output_field=models.CharField())).values_list("source_annotated", flat=True)))
+
+price_qs = Price.objects.select_related("proof, location").filter(created__year=year, created__month=month)
+print("Number of prices", price_qs.count())
+print("Top contributors", Counter(price_qs.values_list("owner", flat=True)))
+print("Number of different contributors", len(Counter(price_qs.values_list("owner", flat=True))))
+print("Number of prices per type", Counter(price_qs.values_list("type", flat=True)))
+print("Number of prices per proof type", Counter(price_qs.values_list("proof__type", flat=True)))
+print("Top 3 countries", Counter(price_qs.values_list("location__osm_address_country", flat=True)))
+print("Prices per source", Counter(price_qs.annotate(source_annotated=Case(When(source__startswith="Smoothie", then=Value("mobile")), When(source__startswith="Open Prices Web App", then=Value("web")), default=F("source"), output_field=models.CharField())).values_list("source_annotated", flat=True)))
+
+challenge = Challenge.objects.get(id=current_challenge_id)
+print("Current challenge: number of proofs", Proof.objects.has_tag(challenge.tag).count())
+print("Current challenge: number of prices", Price.objects.has_tag(challenge.tag).count())
+
+
+```
+
 ### Source stats
 
 ```
