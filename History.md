@@ -20,6 +20,8 @@ proof_with_history_id_list = set(Proof.history.filter(history_type="~").values_l
 https://madil.in/going-through-historical-changes-with-django-simple-history/
 
 ```
+from itertools import tee
+
 def pair_iterable_for_delta_changes(iterable):
     a, b = tee(iterable)
     next(b, None)
