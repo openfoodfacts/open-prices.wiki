@@ -148,7 +148,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_tag_
 ### Price tags prediction
 
 <details>
-<summary><h2>JSON data</h2></summary>
+<summary><h4>JSON data</h4></summary>
 ```json
 [
   {
@@ -520,7 +520,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proo
 ### OCR
 
 <details>
-<summary><h2>JSON data</h2></summary>
+<summary><h4>JSON data</h4></summary>
 ```json
 {
   "responses": [
