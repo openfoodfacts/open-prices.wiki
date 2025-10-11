@@ -39,7 +39,9 @@ For each `PriceTag` created, we call a GenAI API to extract data (barcode or cat
 
 ## Receipts
 
-soon
+### Receipt extraction
+
+using Gemini
 
 # Examples
 
@@ -145,6 +147,8 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_tag_
 
 ### Price tags prediction
 
+<details>
+<summary><h2>JSON data</h2></summary>
 ```json
 [
   {
@@ -444,6 +448,7 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_tag_
     "updated": "2024-12-21T21:36:25.782722Z"
   }
 ]
+</details>
 ```
 
 ```python
@@ -514,16 +519,8 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proo
 
 ### OCR
 
-### Price tags detection
-
-(no data here because the example proof is a receipt)
-
-### Price tags prediction
-
-(no data here because the example proof is a receipt)
-
-### OCR
-
+<details>
+<summary><h2>JSON data</h2></summary>
 ```json
 {
   "responses": [
@@ -9025,15 +9022,18 @@ json.dumps(ProofPredictionSerializer(p.predictions.filter(model_name="price_proo
   ],
   "created_at": 1736867260
 }
+</details>
 ```
 
-```bash
-gzip -dk <PATH>/img/0001/h4pWIXaJre.json.gz
-```
+### Price tags detection
 
-# Other experiments (not implemented)
+(no data here because the example proof is a receipt)
 
-## Gemini on a receipt
+### Price tags prediction
+
+(no data here because the example proof is a receipt)
+
+### Gemini
 
 Proof pic:
 
@@ -9110,4 +9110,20 @@ Result:
   "store_address": "34 BLD ORNANO / 125 RUE DE CLIGNANCOURT PARIS 75018 FR",
   "store_name": "SUPER U"
 }
+```
+
+## Useful scripts
+
+```bash
+gzip -dk <PATH>/img/0001/h4pWIXaJre.json.gz
+```
+
+```
+qs = Proof.objects.filter(type="RECEIPT", prediction_count__gt=0).prefetch_related("predictions").filter(predictions__type="RECEIPT_EXTRACTION")
+
+for proof in qs:
+    proof_prediction_re = proof.predictions.filter(type="RECEIPT_EXTRACTION").first()
+    if proof_prediction_re:
+        if "date" in proof_prediction_re.data:
+            print(proof.id, proof.date, proof_prediction_re.data["date"])
 ```
