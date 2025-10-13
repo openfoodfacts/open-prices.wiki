@@ -38,7 +38,12 @@ challenge = Challenge.objects.get(id=current_challenge_id)
 print("Current challenge: number of proofs", Proof.objects.has_tag(challenge.tag).count())
 print("Current challenge: number of prices", Price.objects.has_tag(challenge.tag).count())
 
-
+# new contributors
+proof_this_month = Proof.objects.filter(created__year=year, created__month=month)
+proof_before_month = Proof.objects.filter(created__lte="2025-09-30")
+proof_month_users = Counter(proof_this_month.values_list("owner", flat=True))
+proof_before_month_users = Counter(proof_before_month.values_list("owner", flat=True))
+[(owner, proof_oct_users[owner]) for owner in proof_this_month_users.keys() if owner not in proof_before_month_users.keys()]
 ```
 
 ### Source stats
