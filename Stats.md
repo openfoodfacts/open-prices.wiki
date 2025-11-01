@@ -16,6 +16,7 @@
 ```
 year = 2025
 month = 9  # september
+first_day_of_month = f"{year}-{month}-01"
 current_challenge_id = 4
 
 proof_qs = Proof.objects.with_extra_fields().filter(created__year=year, created__month=month)
@@ -40,10 +41,11 @@ print("Current challenge: number of prices", Price.objects.has_tag(challenge.tag
 
 # new contributors
 proof_this_month = Proof.objects.filter(created__year=year, created__month=month)
-proof_before_month = Proof.objects.filter(created__lte="2025-09-30")
+proof_before_month = Proof.objects.filter(created__lt=first_day_of_month)
 proof_month_users = Counter(proof_this_month.values_list("owner", flat=True))
 proof_before_month_users = Counter(proof_before_month.values_list("owner", flat=True))
-[(owner, proof_oct_users[owner]) for owner in proof_this_month_users.keys() if owner not in proof_before_month_users.keys()]
+proof_month_users_new = [(owner, proof_month_users[owner]) for owner in proof_month_users.keys() if owner not in proof_before_month_users.keys()]
+sorted(proof_month_users_new, key=lambda x: x[1], reverse=True)
 ```
 
 ### Source stats
