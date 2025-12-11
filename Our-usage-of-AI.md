@@ -1,6 +1,6 @@
 last edited: 2025-12-10
 
-|||v1|v2|v3|
+|Usage|Details|v1|v2|v3|
 |-|-|-|-|-|
 |Predict proof type|"Price tag" or "Receipt"|in-house YOLO|||
 |Extract prices from price tag (shelf) pictures||Google Gemini LLM|Object detection with YOLO + Google Gemini LLM|In-house LLM (WIP)|
