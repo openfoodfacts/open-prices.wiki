@@ -199,6 +199,43 @@ queryset = Price.objects.values_list("location__osm_address_country", flat=True)
 Counter(queryset)
 ```
 
+<details>
+<summary>Results (2026-01-18 / top 30 out of 111 results)</summary>
+<pre>
+'France': 111004,
+'United States': 17102,
+'Norge': 13940,
+'Deutschland': 10723,
+'België / Belgique / Belgien': 1712,
+'United Kingdom': 1621,
+'Sverige': 1385,
+'Italia': 1327,
+'Suomi / Finland': 1089,
+'United States of America': 868,
+'Österreich': 824,
+'España': 776,
+'Polska': 758,
+'Schweiz/Suisse/Svizzera/Svizra': 735,
+'Canada': 619,
+'日本': 545,
+'Hrvatska': 539,
+None: 486,
+'Россия': 374,
+'Lietuva': 304,
+'Eesti': 295,
+'India': 282,
+'臺灣': 254,
+'México': 239,
+'Nederland': 199,
+'Monaco': 144,
+'Portugal': 133,
+'Қазақстан': 117,
+'ישראל': 107,
+'Maroc ⵍⵎⵖⵔⵉⴱ المغرب': 72,
+(...)
+</pre>
+</details>
+
 ### Top cities
 
 ```
@@ -206,14 +243,14 @@ from collections import Counter
 from django.db.models import F, Value, CharField
 from django.db.models.functions import Concat
 
-queryset = Location.objects.annotate(city_country=Concat(F("location__osm_address_city"), Value(":"), F("location__osm_address_country"), output_field=CharField())).values_list("city_country", flat=True)
+queryset = Price.objects.annotate(city_country=Concat(F("location__osm_address_city"), Value(":"), F("location__osm_address_country"), output_field=CharField())).values_list("city_country", flat=True)
 
 Counter(queryset)
 ```
 
-```
-// top 30, stats from 18/09/2024 (550 results)
-
+<details>
+<summary>Results (2024-09-08 / top 30 out of 550 results)</summary>
+<pre>
 'Grenoble, France': 6661,
 'Belley, France': 5273,
 'Bergen, Norge': 4115,
@@ -245,7 +282,8 @@ Counter(queryset)
 'Donzère, France': 115,
 'Ouistreham, France': 115
 (...)
-```
+</pre>
+</details>
 
 ### Top location OSM types
 
@@ -259,9 +297,9 @@ queryset = Location.objects.annotate(osm_tag=Concat(F("osm_tag_key"), Value(":")
 Counter(queryset)
 ```
 
-```
-// top 30, stats from 08/09/2024 (961 locations)
-
+<details>
+<summary>Results (2024-09-08 / top 30 out of 961 results)</summary>
+<pre>
 'shop:supermarket': 614,
 'shop:convenience': 76,
 'boundary:administrative': 25,
@@ -293,7 +331,8 @@ Counter(queryset)
 'amenity:cafe': 3,
 'place:suburb': 3
 (...)
-```
+</pre>
+</details>
 
 ### Top location "names"
 
@@ -305,9 +344,9 @@ queryset = Price.objects.values_list("location__osm_name", flat=True)
 Counter(queryset)
 ```
 
-```
-// top 30, stats from 18/09/2024 (490 results)
-
+<details>
+<summary>Results (2024-09-18 / top 30 out of 490 results)</summary>
+<pre>
 'Auchan': 6220,
 'Carrefour Market': 3455,
 'Auchan Supermarché': 2889,
@@ -339,4 +378,5 @@ Counter(queryset)
 'Satoriz Échirolles': 187,
 'Europris Xhibition': 175
 (...)
-```
+</pre>
+</details>
