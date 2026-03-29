@@ -380,3 +380,18 @@ Counter(queryset)
 (...)
 </pre>
 </details>
+
+### Top location "brand names"
+
+```
+from collections import Counter
+
+queryset = Price.objects.values_list("location__osm_brand", flat=True)
+
+Counter(queryset)
+```
+
+<details>
+<summary>Results (TODO)</summary>
+<pre>
+</pre>
