@@ -18,7 +18,8 @@ github.com/openfoodfacts/openfoodfacts-webcomponents
 
 ### Taxonomies
 
-- for "non-barcode" price creation in the frontend (see [generate_categories_json_per_language.py](https://github.com/openfoodfacts/open-prices-frontend/blob/main/data/categories/generate_categories_json_per_language.py)
+- each "barcode product" has their categories (and labels & brands) synced 
+- for "non-barcode product" price creation (categories, labels, origins) (see [open-prices-frontend/data](https://github.com/openfoodfacts/open-prices-frontend/tree/main/data)
 - for the monthly challenges (categories & categories_full)
 - for product creation
 
