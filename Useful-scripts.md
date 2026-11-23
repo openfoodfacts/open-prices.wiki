@@ -199,8 +199,40 @@ for index, db_location in enumerate(db_locations):
 Proof.objects.filter(owner=username).count()
 ```
 
-## Price tags
+## History
 
+See https://openfoodfacts.github.io/open-prices/topics/history/
+
+### Items with history
+
+```
+from collections import Counter
+
+Proof.history.count()
+
+Counter(Proof.history.values_list("history_type", flat=True))
+
+proof_with_history_id_list = set(Proof.history.filter(history_type="~").values_list("id", flat=True))
+```
+
+### Loop on history
+
+https://madil.in/going-through-historical-changes-with-django-simple-history/
+
+```
+from itertools import tee
+
+def pair_iterable_for_delta_changes(iterable):
+    a, b = tee(iterable)
+    next(b, None)
+    return zip(a,b)
+
+for proof in Proof.objects.filter(id__in=proof_with_history_id_list):
+    proof_iterator = proof.history.all().order_by("history_date").iterator()
+    for old_record, new_record in pair_iterable_for_delta_changes(proof_iterator):
+        delta = new_record.diff_against(old_record)
+        print(proof.id, proof.history.count(), old_record.history_date, new_record.history_date, [change for change in delta.changes])
+```
 
 
 ## JSONL data dumps
@@ -213,14 +245,8 @@ from openfoodfacts import Flavor
 from open_prices.common import openfoodfacts as common_openfoodfacts
 
 common_openfoodfacts.import_product_db(flavor=Flavor.opf)
-
-// FastAPI (old)
-from openfoodfacts import Flavor
-from app.db import session
-from app.tasks import import_product_db
-
-db = session()
-import_product_db(db=db, flavor=Flavor.opf)
+common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True)
+common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True, force_update=True)
 
 // curl
 curl https://world.openproductsfacts.org/data/openproductfacts-products.jsonl.gz  --output openproductfacts-products.jsonl.gz
