@@ -252,6 +252,76 @@ common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True, force_u
 curl https://world.openproductsfacts.org/data/openproductfacts-products.jsonl.gz  --output openproductfacts-products.jsonl.gz
 ```
 
+### Full resync, streaming the data dumps (no disk space needed)
+
+`import_product_db` downloads the whole dump before importing it, but the OFF dump (~14 GB gz) doesn't fit on the server disk. This variant streams the dumps from the OxF static servers and decompresses them on the fly (nothing saved to disk). If the connection drops, it resumes at the same byte.
+
+Run it in a `tmux` session (it takes hours for OFF), from `docker exec -it open_prices-api-1 uv run python manage.py shell_plus`. Paste the helpers first:
+
+```
+import json
+import time
+import zlib
+import requests
+from openfoodfacts import DatasetType, Environment, Flavor
+from openfoodfacts.dataset import DATASET_FILE_NAMES
+from openfoodfacts.utils import URLBuilder, http_session
+from open_prices.common import openfoodfacts as common_openfoodfacts
+
+def stream_jsonl(url):
+    # resume at the same byte (HTTP Range) with the same decompressor if the connection drops
+    decompressor = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    offset = 0
+    buffer = b""
+    while True:
+        try:
+            with http_session.get(url, headers={"Range": f"bytes={offset}-"}, stream=True, timeout=120) as response:
+                if response.status_code != 206:
+                    raise RuntimeError(f"unexpected status {response.status_code}")
+                for chunk in response.iter_content(1 << 20):
+                    data = decompressor.decompress(chunk)
+                    # multi-member gzip: start a new decompressor on the next member
+                    while decompressor.eof and decompressor.unused_data:
+                        rest = decompressor.unused_data
+                        decompressor = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                        data += decompressor.decompress(rest)
+                    offset += len(chunk)
+                    buffer += data
+                    *lines, buffer = buffer.split(b"\n")
+                    for line in lines:
+                        if line.strip():
+                            yield json.loads(line)
+            break
+        except requests.RequestException as e:
+            print(f"connection lost at byte {offset} ({e}), retrying in 10s")
+            time.sleep(10)
+    if buffer.strip():
+        yield json.loads(buffer)
+
+class StreamingProductDataset:
+    # replaces openfoodfacts.ProductDataset in import_product_db: same interface, nothing saved to disk
+    def __init__(self, flavor=Flavor.off, obsolete=False, **kwargs):
+        file_name = DATASET_FILE_NAMES[flavor][DatasetType.jsonl]
+        if obsolete:
+            file_name = file_name.replace(".jsonl.gz", "_obsolete.jsonl.gz")
+        self.url = f"{URLBuilder.static(flavor, Environment.org)}/data/{file_name}"
+    def __iter__(self):
+        return stream_jsonl(self.url)
+
+common_openfoodfacts.ProductDataset = StreamingProductDataset
+
+```
+
+Then the imports (the patch only applies to this shell session):
+
+```
+common_openfoodfacts.import_product_db(flavor=Flavor.opff, force_update=True)
+common_openfoodfacts.import_product_db(flavor=Flavor.obf, force_update=True)
+common_openfoodfacts.import_product_db(flavor=Flavor.opf, force_update=True)
+common_openfoodfacts.import_product_db(flavor=Flavor.off, force_update=True)
+common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True, force_update=True)
+```
+
 ### Check if a code is inside a data dump
 
 The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
