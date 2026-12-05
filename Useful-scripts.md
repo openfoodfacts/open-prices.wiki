@@ -329,6 +329,8 @@ common_openfoodfacts.import_product_db(flavor=Flavor.off, force_update=True)
 common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True, force_update=True)
 ```
 
+Detach with `Ctrl+b` then `d`, and come back later with `tmux attach -t resync`
+
 cleanup
 
 ```
