@@ -256,7 +256,14 @@ curl https://world.openproductsfacts.org/data/openproductfacts-products.jsonl.gz
 
 `import_product_db` downloads the whole dump before importing it, but the OFF dump (~14 GB gz) doesn't fit on the server disk. This variant streams the dumps from the OxF static servers and decompresses them on the fly (nothing saved to disk). If the connection drops, it resumes at the same byte.
 
-Run it in a `tmux` session (it takes hours for OFF), from `docker exec -it open_prices-api-1 uv run python manage.py shell_plus`. Paste the helpers first:
+Start tmux and the shell
+
+```
+tmux new -s resync
+docker exec -it open_prices-api-1 uv run python manage.py shell_plus
+```
+
+Helpers block
 
 ```
 import json
