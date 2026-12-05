@@ -329,6 +329,15 @@ common_openfoodfacts.import_product_db(flavor=Flavor.off, force_update=True)
 common_openfoodfacts.import_product_db(flavor=Flavor.off, obsolete=True, force_update=True)
 ```
 
+cleanup
+
+```
+from django.db import connection
+
+with connection.cursor() as cursor:
+    cursor.execute("VACUUM ANALYZE products")
+```
+
 ### Check if a code is inside a data dump
 
 The file is usually located in `/home/<user>/.cache/openfoodfacts/datasets/`
