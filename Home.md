@@ -5,3 +5,4 @@ https://openfoodfacts.github.io/open-prices
 This wiki only keeps maintainer notes:
 - [[Useful scripts]]: Django shell snippets
 - [[Stats]]: periodic stats snapshots
+- [[Benchmark: receipt metadata prediction|Benchmark receipt metadata prediction]]: LLM date & currency (& later location) predictions vs user input
